@@ -10,7 +10,6 @@ IMAGE_EXTs = ['tif','png','jpg','jpeg','bmp']
 
 FOLDER_PATH_IN = 'E:/Projects/ocr_datasets/alpr/garbage/'
 FOLDER_PATH_OUT = 'E:/Projects/ocr_datasets/alpr/garbage2'
-IMAGE_EXTs = ['jpg', 'jpeg']
 XML_TEMPLATE = '''<annotation>	<filename>{}</filename>	<size>		<width>{}</width>		<height>{}</height>		<depth>3</depth>	</size>	<object>	
 <text>{}</text></object></annotation>'''
 
