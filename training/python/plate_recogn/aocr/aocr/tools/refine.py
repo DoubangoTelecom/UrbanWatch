@@ -5,7 +5,7 @@ import numpy as np
 import onnxruntime as rt
 
 MODEL_PATH = 'C:/Projects/Github/ultimate/UrbanWatch/training/python/plate_recogn/aocr/inference_models/aocr_anpr_latin.onnx'
-CONFIG_PATH = 'C:/Projects/GitHub/ultimate/UrbanWatch/training/python/plate_recogn/aocr/configs/config_latin.yml'
+CONFIG_PATH = 'C:/Projects/GitHub/ultimate/UrbanWatch/training/python/plate_recogn/aocr/configs/config_anpr_latin.yml'
 IMAGE_EXTs = ['tif','png','jpg','jpeg','bmp']
 
 FOLDER_PATH_IN = 'E:/Projects/ocr_datasets/alpr/garbage/'
