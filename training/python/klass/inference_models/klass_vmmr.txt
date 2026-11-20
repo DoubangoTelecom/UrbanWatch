@@ -526,7 +526,7 @@ porsche_944_0000
 honda_nsx_0000
 dodge_neon_0000
 chrysler_halcyon_0000
-gensis_g80_0000
+genesis_g80_0000
 land rover_dc100_0000
 pontiac_grandam_0000
 kia_k4_0000
@@ -1115,7 +1115,7 @@ mg_6_0000
 peugeot_traveller_0000
 studebaker_champion_0000
 zaz_1102 tavria_0000
-mustang_m31d_0000
+ford_mustang m31d_0000
 kia_kaizun_0000
 renault_4 e tech_0000
 audi_a4 allroad_0000
@@ -1284,7 +1284,7 @@ maz_6422_0000
 tata_curvv ev_0000
 ford_fusion_0000
 subaru_360_0000
-mustang_m302_0000
+ford_mustang m302_0000
 volkswagen_t roc_0000
 suzuki_baleno_0000
 chevrolet_chevy van_0000
@@ -1500,7 +1500,7 @@ wuling_air ev_0000
 toyota_gr_0000
 nio_et9_0000
 renault_kadjar_0000
-mustang_t70_0000
+ford_mustang t70_0000
 mitsubishi_asx_0000
 mahindra_be 6_0000
 datsun_280z_0000
@@ -1525,7 +1525,7 @@ dodge_colt_0000
 volkswagen_caravelle_0000
 jaguar_pace_0000
 changan_nevo a05_0000
-mustang_f99_0000
+ford_mustang f99_0000
 skoda_scala_0000
 toyota_carina_0000
 buick_excelle_0000
@@ -1804,7 +1804,7 @@ bmw_x2_0000
 infiniti_qx56_0000
 kamaz_4311_0000
 jetour_zongheng g700_0000
-mustang_a mpv_0000
+ford_mustang a mpv_0000
 citroen_c4 cactus_0000
 nissan_2021 vision gran turismo_0000
 hozon_neta l_0000
@@ -1836,7 +1836,7 @@ saturn_l300_0000
 citroen_synergie_0000
 dongfeng_epi 008_0000
 renault_r19_0000
-mustang_f12_0000
+ford_mustang f12_0000
 volvo_s90_0000
 citroen_nemo_0000
 toyota_picnic_0000
@@ -2122,7 +2122,7 @@ ssangyong_rexton_0000
 ssangyong_korando_0000
 kamaz_5308_0000
 shineray_srm shineray e3_0000
-cchevrolet_cruze_0000
+chevrolet_cruze_0000
 gac_aion ut_0000
 bestune_yueyi 07_0000
 alfa romeo_2uettottanta_0000
@@ -2365,7 +2365,7 @@ renault_frendzy_0000
 gwm_ora ballet cat_0000
 li_i6_0000
 renault_twin run_0000
-mustang_f16_0000
+ford_mustang f16_0000
 rox_01_0000
 suzuki_4_0000
 lada_aura_0000
@@ -2614,7 +2614,7 @@ kraz_260_0000
 byd_qin l ev_0000
 renault_alaskan_0000
 kamaz_5410&54112_0000
-open_zafira_0000
+opel_zafira_0000
 rivian_r2_0000
 mazda_speed6_0000
 icona_vulcano_0000
