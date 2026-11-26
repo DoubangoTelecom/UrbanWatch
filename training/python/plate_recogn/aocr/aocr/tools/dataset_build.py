@@ -26,6 +26,7 @@ FOLDERS = {
             "usa/stacked/",
             "indonesia/",
             "myriade/",
+            "vietnam/motorcycle/",
 
             ## Scrapping ##
             "scrap/platesmania/brazil/",
