@@ -48,7 +48,7 @@ datasets:
   calib: /home/projects/urban-watch/klass/datasets/vmmr/calibration
 
 train:
-  batch_size: 175 # 175/200, input batch size
+  batch_size: 200 # 175/200, input batch size
   workers: -1 # number of data loading workers
   epochs: 300000 # number of epochs to train for
   grad_clip: 5.0

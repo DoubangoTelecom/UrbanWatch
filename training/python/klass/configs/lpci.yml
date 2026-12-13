@@ -1,6 +1,6 @@
 model:
   name: lpci
-  num_classes: 149
+  num_classes: 150
   imgH: 128
   imgW: 128
   imgKar: True # Keep Aspect Ratio
@@ -60,7 +60,7 @@ train:
     label_smoothing: 0.0
   lr_scheduler:
     name: ExponentialLR
-    patience: 3
+    patience: 10
     ExponentialLR:
       gamma: 0.94
     StepLR:
@@ -89,15 +89,15 @@ train:
       momentum: 0.9
       weight_decay: 1.0e-2
     Adagrad:
-      lr: 1.0e-3
+      lr: 1.0e-4
 
 augment:
   enabled: True
   warp:
-    perspective: 0.25 # factor
+    perspective: 0.50 # factor
     scale: [0.8, 1.2] # ratio, e.g. [0.6, 1.4]
     stretch: [[0.8, 1.2], [0.8, 1.2]] # ratio, e.g. [0.6, 1.4]
-    rotation: 20.0 # degrees
+    rotation: 30.0 # degrees
     shear: [10.0, 10.0] # degrees
     translate: 0.2 # ratio
     flip: 0.0 # probability
