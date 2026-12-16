@@ -1,0 +1,142 @@
+# Dataset generated using code at C:\Projects\Github\ultimate\ultimateALPR\tools\japan-license-plate-maker-master.zip and
+# fonts at https://doubango.org/fonts/fonts_jpn.tar.gz 
+model:
+  name: anpr_japanese
+  max_len: 12 # maximum characters in a plate
+  alphabet: ABCFHKLMPXYJ区豊愛媛金訪江古7子沢新弘安ク十立き宇ほ静大阪ち静岡え東京は栃白屋保嶋神奈川九代敷のう岡め諏愛知阪堺馬3佐賀越袖広島崎い床宮城やに土群津取長4形伊品茨城須浜知勝館8兵庫徳徳島京都も橋成神尾0秋く葉山口久函手埼玉筑葛美潟領幌富山路る関すせ市6多飛り大ツ城米兵バ森水茨分外室大分釧児高知長野和歌山練賀一愛山形奈横阜豆三秋田名根模牧奈良北盛て摩世八岩手那香川熊本庄河足所福北海道宮崎柏鹿児島鳥取仙雲こナ木旭青熊み群馬台本部習留岡山宮Ｉ新潟5戸さワつ鹿石川京ね原栃木都岐志谷佐わ札梨日良滋帯む歌ま杉内松板長崎た千葉和1船島川埼下姫四士田重香沖小王勢平苫ニろ滋賀広島根福島か春上野奄ら富信州そ三重南沼高郡縄会曇ヶ見と29鳥泉ふ蘭沖縄倉浦張媛並出ぎひぬ玉東け井前青森湘福井口よ石福岡Ｏれ山山梨千相あなば飾光岩騨岐阜をゆ
+  imgH: 128 # image height
+  imgW: 128 # image width
+  grayscale: False # grayscale (1 channel) or RGB (3 channels)
+  stn_type: none # 'tps' or 'affine' or 'none'
+  stn_tps_num_points: 20
+  padding: False # whether to keep ratio then pad for image resize
+  normalize: [[123.675, 116.28, 103.53], [58.395, 57.12, 57.375]] # [mean, std]
+  projection:
+    fc: False # Fully Connected?
+    dropout: 0.1
+    hidden_channels: 1024 # proj on alphabet_size
+    batch_norm: False
+    activation: LeakyReLU # ReLU, SiLU, LeakyReLU, GELU, SiLU, Identity
+  cct: # Compact Transformers
+    backbone:
+      type: resnet18 # vgg or mnv4 or resnet18
+      projection: 
+        fc: False # Fully Connected?
+        dropout: 0.1
+        hidden_channels: 1024 # proj on seq_len
+        batch_norm: False
+        activation: LeakyReLU # ReLU, SiLU, LeakyReLU, GELU, SiLU, Identity
+      vgg:
+        channels: 256
+        activation: ReLU # ReLU, LeakyReLU, GELU, SiLU, Identity
+      resnet18:
+        width_mult: 0.5
+        out_stage: 5 # [1,5]
+        activation: ReLU # ReLU, SiLU, LeakyReLU, GELU, SiLU, Identity
+        depthwise: 'off' # on, off, auto. "on" is slow on NPU/GPU
+        strides: [1,2,2,2,1,1] # should be [1,2,2,2,2,2]
+      patcher:
+        activation: SiLU
+        stride: 2
+        kernels: [3, 5, 7]
+        channels: [48, 64, 128]
+        closure_dim: 512 # must be multiple of num_heads
+        depthwise: 'off'
+      mnv4: # MobileNetV4 backbone
+        block_size: large # small, medium, large
+        width_mult: 1.0
+        out_stage: 3 # [0,5]
+        activation: ReLU # ReLU, LeakyReLU, GELU, Identity
+    seq_pool: True
+    dropout: 0.1
+    attention_dropout: 0.1
+    stochastic_depth: 0.1
+    num_layers: 4 # set to 1 when training from scratch
+    num_heads: 8 # set to 1 when training from scratch
+    mlp_ratio: 4.0
+    positional_embedding: learnable
+    norm_type: dtanh # 'dtanh' (Dynamic Tanh) or 'layer' (layer Norm)
+    activation_type: GELU # ReLU, LeakyReLU, GELU, SiLU, Identity
+
+train:
+  dataset: /home/projects/urban-watch/plate_recogn/aocr/datasets/japanese/imgs_train # path to training dataset
+  batch_size: 300 # input batch size (650)
+  workers: -1 # number of data loading workers
+  num_iter: 3000000 # number of iterations to train for
+  grad_clip: 5.0
+  l2_lambda: 0.0 # L2 regul (0 to disable)
+  loss: # focal loss
+    type: ce # ctc  or ce
+    alpha: 0.25
+    gamma: 2.0
+    label_smoothing: 0.0
+  lr_scheduler:
+    name: ExponentialLR
+    patience: 2000
+    ExponentialLR:
+      gamma: 0.94
+    StepLR:
+      gamma: 0.94
+      step_size: 1
+  optimizer: 
+    name: AdamW
+    Adadelta:
+      lr: 1.0e-0
+      rho: 0.95
+    Adam:
+      lr: 1.0e-3
+      betas: [0.9, 0.999]
+    AdamW:
+      lr: 1.0e-3
+      betas: [0.9, 0.999]
+      amsgrad: False
+      weight_decay: 1.0e-2
+    SGD:
+      lr: 1.0e-3
+      momentum: 0.9
+      nesterov: False
+      weight_decay: 0
+    RMSprop:
+      lr: 1.0e-3
+      momentum: 0.9
+      weight_decay: 1.0e-2
+    Adagrad:
+      lr: 1.0e-3
+
+
+val:
+  dataset: /home/projects/urban-watch/plate_recogn/aocr/datasets/japanese/imgs_val # path to validation dataset
+  interval: 100 # interval between each validation
+
+augment:
+  enabled: True
+  warp:
+    perspective: 0.25 # factor (must be within [0, 0.5], should be within [0, 0.25])
+    scale: [0.8, 1.2] # ratio, e.g. [0.6, 1.4]
+    stretch: [[0.8, 1.2], [0.8, 1.2]] # ratio, e.g. [0.6, 1.4]
+    rotation: 20.0 # degrees
+    shear: [5.0, 5.0] # degrees (x, y)
+    translate: 0.1 # ratio
+    flip: 0.0 # probability
+  texture:
+    per_channel: True
+    grayscale: 0.5 # probability
+    random_background: 
+      p: 0.5 # probability
+      alpha: [0.4, 0.6] # alpha blending
+    average_blur: [3, 9]
+    gaussian_blur: [0.0, 2.0]
+    motion_blur: [15, -45, 45]
+    multiply: [0.5, 1.5]
+    multiply_hue: [0.5, 1.5]
+    multiply_saturation: [0.5, 1.5]
+    gamma_contrast: [0.5, 2.0]
+    sigmoid_contrast: [3, 10, 0.4, 0.6]
+    log_contrast: [0.6, 1.4]
+    linear_contrast: [0.5, 1.5]
+    emboss: [0, 1.0, 0, 2.0]
+    additive_gaussian_noise: 10.0
+    salt: 0.02
+    pepper: 0.02
+
+manualSeed: 1111 # for random seed setting
